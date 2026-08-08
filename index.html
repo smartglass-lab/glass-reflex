@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="「まて」が消えて緑になった瞬間にタップして反応速度を計測する反射神経テスター。5回の平均タイムと自己ベストを記録します。">
+  <meta name="mrbd-web-app-capable" content="yes">
+  <title>反射神経テスター</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ TITLE SCREEN ============ -->
+    <div id="title" class="screen">
+      <header class="header">
+        <h1>反射神経テスター</h1>
+        <div class="header-sub">REFLEX TAP</div>
+      </header>
+
+      <div class="title-body">
+        <p class="title-desc">画面が緑に変わって「いま！」が出たら、できるだけ早くタップ。緑になる前のタップはフライングでやり直しです。5回の平均タイムを計測します。</p>
+        <div class="best-badge" id="best-badge">自己ベスト: --</div>
+      </div>
+
+      <button class="start-btn focusable" data-action="start-game" tabindex="0">はじめる</button>
+    </div>
+
+    <!-- ============ ROUND SCREEN ============ -->
+    <div id="round" class="screen hidden">
+      <div class="round-meta">
+        <span id="round-index">1</span><span class="round-meta-sep">/</span><span id="round-total">5</span>
+        <span class="best-mini" id="best-mini"></span>
+      </div>
+
+      <div class="tap-zone focusable" id="tap-zone" data-action="tap" tabindex="0">
+        <div class="tap-zone-text" id="tap-zone-text">まて&#8230;</div>
+      </div>
+
+      <button class="quit-btn focusable" data-action="quit-game" tabindex="0">&#9632; やめてもどる</button>
+    </div>
+
+    <!-- ============ RESULT SCREEN ============ -->
+    <div id="result" class="screen hidden">
+      <header class="header">
+        <h1>結果</h1>
+      </header>
+
+      <div class="result-summary">
+        <div class="result-stat">
+          <div class="result-stat-label">平均</div>
+          <div class="result-stat-value" id="result-avg">--</div>
+        </div>
+        <div class="result-stat">
+          <div class="result-stat-label">最速</div>
+          <div class="result-stat-value" id="result-best">--</div>
+        </div>
+      </div>
+
+      <div class="result-list" id="result-list"></div>
+
+      <div class="new-best-badge hidden" id="new-best-badge">&#127881; 自己ベスト更新！</div>
+
+      <div class="result-actions">
+        <button class="finish-btn primary focusable" data-action="restart-game" tabindex="0">もう一度</button>
+        <button class="finish-btn focusable" data-action="back-to-title" tabindex="0">&#8592; もどる</button>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
